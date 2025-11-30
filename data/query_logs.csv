@@ -1,0 +1,17 @@
+import pandas as pd
+from database import get_connection
+
+df = pd.read_csv("data/query_logs.csv")
+
+conn = get_connection()
+cursor = conn.cursor()
+
+for _, row in df.iterrows():
+    cursor.execute("""
+        INSERT INTO queries (mail_id, mobile_number, query_heading, query_description,
+        status, query_created_time, query_closed_time)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
+    """, tuple(row))
+conn.commit()
+cursor.close()
+conn.close()
