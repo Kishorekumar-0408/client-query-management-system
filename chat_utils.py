@@ -1,4 +1,3 @@
-# chat_utils.py
 from datetime import datetime
 import streamlit as st
 from database import get_connection
@@ -78,14 +77,14 @@ def render_chat_ui(query_id: int, role: str, key_prefix: str = ""):
                     unsafe_allow_html=True,
                 )
 
-    # -------- Versioned key to reset input after send --------
+    # key to reset input after send 
     version_key = f"{key_prefix}_chat_ver_{query_id}"
     if version_key not in st.session_state:
         st.session_state[version_key] = 0
 
     v = st.session_state[version_key]
 
-    # Input for new message (key changes whenever v increments)
+    # Input for new message 
     new_msg = st.text_area(
         "Type your message:",
         key=f"{key_prefix}_chat_input_{query_id}_{v}",
@@ -95,7 +94,6 @@ def render_chat_ui(query_id: int, role: str, key_prefix: str = ""):
     if st.button("Send", key=f"{key_prefix}_chat_send_{query_id}"):
         if new_msg.strip():
             add_message(query_id, username, role, new_msg.strip())
-            # bump version so a new widget key is used → empty field
             st.session_state[version_key] += 1
             st.rerun()
         else:

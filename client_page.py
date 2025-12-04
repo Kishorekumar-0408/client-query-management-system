@@ -104,7 +104,7 @@ def client_page():
     else:
         df = pd.DataFrame(rows, columns=cols)
         st.dataframe(df, use_container_width=True)
-        # -------- Query Status Section --------
+        # Query Status Section
     st.markdown("---")
     st.subheader("Your Query Status")
 
@@ -140,8 +140,7 @@ def client_page():
     df = pd.DataFrame(rows, columns=cols)
     st.dataframe(df, use_container_width=True)
 
-    # -------- Chat Section for a Selected Query --------
-    st.markdown("---")
+    # Chat Section for a Selected Query 
     st.subheader("Chat with Support")
 
     # Let client choose a query to chat about

@@ -6,9 +6,9 @@ from mysql.connector import Error
 def get_connection():
     try:
         connection = mysql.connector.connect(
-            host="127.0.0.1",   # or "localhost"
+            host="127.0.0.1",   
             port=3306,
-            user="root",        # change if needed
+            user="root",        
             password="Kishore@1406",  # your MySQL password
             database="query_management"
         )
