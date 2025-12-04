@@ -85,12 +85,13 @@ if not st.session_state.authenticated:
 
 else:
     # Authenticated: route by role 
+    current_role = st.session_state.role  
 
-    if role == "Client":
+    if current_role == "Client":
         client_page()
-    elif role == "Support":
+    elif current_role == "Support":
         support_dashboard()
-    elif role == "Admin":
+    elif current_role == "Admin":
         admin_dashboard()
     else:
         st.error("Unknown role. Please contact the administrator.")
